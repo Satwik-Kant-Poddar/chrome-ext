@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>QR Code Generator</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h2>QR Code</h2>
+    </header>
+
+    <div class="input-section">
+      <textarea id="text-input" placeholder="Enter text or URL..." rows="3"></textarea>
+    </div>
+
+    <div class="qr-container">
+      <div id="qrcode"></div>
+    </div>
+
+    <div class="actions">
+      <button id="copy-btn" class="btn secondary">Copy</button>
+      <button id="download-btn" class="btn primary">Download</button>
+    </div>
+  </div>
+
+  <script src="libs/qrcode.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

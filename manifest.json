@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "QR Code Generator",
+  "version": "1.0",
+  "description": "Instantly generate a QR code from the current URL or any selected text.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icons/icon48.png",
+    "default_title": "Generate QR Code"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "activeTab",
+    "contextMenus",
+    "storage"
+  ]
+}
