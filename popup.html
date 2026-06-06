@@ -1,31 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <title>QR Code Generator</title>
-  <link rel="stylesheet" href="popup.css">
+  <meta charset="utf-8">
+  <style>
+    body { width: 250px; font-family: sans-serif; padding: 15px; background: #181818; color: white; }
+    h3 { margin-top: 0; color: #ff0000; }
+    input { width: 100%; box-sizing: border-box; padding: 8px; margin-bottom: 10px; background: #282828; color: white; border: 1px solid #333; border-radius: 4px; }
+    button { width: 100%; padding: 10px; background-color: #ff0000; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+    button:hover { background-color: #cc0000; }
+    #status { margin-top: 10px; font-size: 0.9em; text-align: center; color: #aaa; }
+  </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h2>QR Code</h2>
-    </header>
+  <h3>YTM Sync</h3>
+  <label>Server IP (e.g. 192.168.1.5)</label>
+  <input type="text" id="server-ip" placeholder="192.168.1.x" />
+  
+  <label>Room ID</label>
+  <input type="text" id="room-id" placeholder="e.g. my-room-1" />
+  
+  <button id="save-btn">Connect & Save</button>
+  <div id="status">Not Connected</div>
 
-    <div class="input-section">
-      <textarea id="text-input" placeholder="Enter text or URL..." rows="3"></textarea>
-    </div>
-
-    <div class="qr-container">
-      <div id="qrcode"></div>
-    </div>
-
-    <div class="actions">
-      <button id="copy-btn" class="btn secondary">Copy</button>
-      <button id="download-btn" class="btn primary">Download</button>
-    </div>
-  </div>
-
-  <script src="libs/qrcode.min.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

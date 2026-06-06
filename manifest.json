@@ -1,24 +1,18 @@
 {
   "manifest_version": 3,
-  "name": "QR Code Generator",
+  "name": "YTM Sync",
   "version": "1.0",
-  "description": "Instantly generate a QR code from the current URL or any selected text.",
-  "icons": {
-    "16": "icons/icon16.png",
-    "48": "icons/icon48.png",
-    "128": "icons/icon128.png"
-  },
+  "description": "Sync YouTube Music playback across your local network.",
+  "permissions": ["storage"],
+  "host_permissions": ["*://music.youtube.com/*", "http://*/*", "ws://*/*"],
   "action": {
-    "default_popup": "popup.html",
-    "default_icon": "icons/icon48.png",
-    "default_title": "Generate QR Code"
+    "default_popup": "popup.html"
   },
-  "background": {
-    "service_worker": "background.js"
-  },
-  "permissions": [
-    "activeTab",
-    "contextMenus",
-    "storage"
+  "content_scripts": [
+    {
+      "matches": ["*://music.youtube.com/*"],
+      "js": ["libs/sockjs.min.js", "libs/stomp.min.js", "content.js"],
+      "run_at": "document_end"
+    }
   ]
 }
